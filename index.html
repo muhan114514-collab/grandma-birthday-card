@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奶奶生日快乐 · 福寿安康</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { min-height: 100vh; background: radial-gradient(circle at 30% 20%, #2a1e12, #0d0a08 80%); font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', 'PingFang SC', serif; display: flex; justify-content: center; align-items: center; overflow: hidden; position: relative; }
+        .stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .star { position: absolute; background-color: #ffe4a3; border-radius: 50%; opacity: 0.6; animation: twinkle 4s infinite alternate; }
+        @keyframes twinkle { 0% { opacity: 0.15; transform: scale(0.8); } 100% { opacity: 0.9; transform: scale(1.2); } }
+        .card { position: relative; width: min(92%, 520px); background: linear-gradient(160deg, rgba(60, 40, 25, 0.85), rgba(35, 22, 12, 0.92)); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-radius: 40px; padding: 2.8rem 2.2rem 3rem; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 120, 0.3) inset, 0 0 50px rgba(255, 180, 80, 0.25); text-align: center; z-index: 20; border: 1px solid rgba(255, 215, 140, 0.25); animation: cardGlow 5s infinite alternate; }
+        @keyframes cardGlow { 0% { box-shadow: 0 30px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,215,120,0.3) inset, 0 0 35px rgba(255, 180, 80, 0.25); } 100% { box-shadow: 0 40px 70px rgba(0,0,0,0.8), 0 0 0 2px rgba(255,235,160,0.5) inset, 0 0 70px rgba(255, 200, 100, 0.45); } }
+        .ornament-top { font-size: 1.8rem; color: #ffd98c; letter-spacing: 12px; margin-bottom: 0.5rem; opacity: 0.9; filter: drop-shadow(0 0 12px rgba(255, 200, 100, 0.7)); animation: fadeIn 1.2s ease forwards; }
+        .title { font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 700; background: linear-gradient(135deg, #ffe9b0, #ffd966, #f0b34b, #ffcf6e); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 3px; text-shadow: 0 0 30px rgba(255, 200, 100, 0.6); margin-bottom: 0.4rem; animation: titleIn 1.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; transform-origin: center; }
+        @keyframes titleIn { 0% { opacity: 0; transform: scale(0.7) translateY(15px); filter: blur(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } }
+        .sub-greeting { font-size: 1.1rem; color: #f3e2c0; letter-spacing: 4px; font-weight: 300; margin-bottom: 1.4rem; opacity: 0; animation: fadeIn 1s 0.4s forwards; }
+        @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        .blessing-box { background: rgba(255, 240, 210, 0.08); border-radius: 28px; padding: 0 1.2rem; max-height: 0; opacity: 0; overflow: hidden; transition: all 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); border: 1px solid rgba(255, 215, 120, 0.3); margin-top: 0; color: #fff2dc; text-align: left; line-height: 1.9; font-size: 1.1rem; letter-spacing: 0.5px; transform: scale(0.95); pointer-events: none; }
+        .blessing-box.show { max-height: 600px; opacity: 1; padding: 1.6rem 1.5rem; margin-top: 1.6rem; transform: scale(1); pointer-events: auto; box-shadow: 0 0 40px rgba(255, 190, 80, 0.2), 0 0 0 1px rgba(255, 220, 130, 0.2) inset; }
+        .blessing-box p { margin-bottom: 0.9rem; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .blessing-box p:last-child { margin-bottom: 0; }
+        .blessing-icon { color: #ffcf6e; font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; filter: drop-shadow(0 0 8px rgba(255, 200, 0, 0.6)); }
+        .blessing-text { color: #ffeacb; font-weight: 400; }
+        .blessing-text strong { color: #ffd966; font-weight: 700; text-shadow: 0 0 10px rgba(255, 200, 80, 0.6); }
+        .signature { text-align: right; margin-top: 1.2rem; font-size: 1rem; color: #e0c9a0; letter-spacing: 2px; opacity: 0.9; padding-top: 0.6rem; border-top: 1px solid rgba(255, 215, 120, 0.25); }
+        .btn-open { background: linear-gradient(135deg, #e8b85b, #d49b3c); border: 1px solid rgba(255, 230, 160, 0.4); padding: 1rem 2.8rem; border-radius: 60px; font-size: 1.2rem; font-weight: 700; font-family: 'Noto Serif SC', serif; color: #1e140a; cursor: pointer; box-shadow: 0 8px 25px rgba(200, 140, 40, 0.5), 0 0 0 2px rgba(255, 240, 190, 0.3) inset; transition: all 0.3s ease; margin-top: 1.2rem; letter-spacing: 2px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; animation: btnPulse 3s infinite; }
+        .btn-open:hover { transform: scale(1.03); background: linear-gradient(135deg, #f0cc72, #e0a94b); box-shadow: 0 12px 35px rgba(220, 160, 50, 0.7), 0 0 0 3px rgba(255, 245, 200, 0.4) inset; }
+        .btn-open:active { transform: scale(0.98); }
+        @keyframes btnPulse { 0% { box-shadow: 0 8px 25px rgba(200, 140, 40, 0.5), 0 0 0 2px rgba(255, 240, 190, 0.3) inset; } 50% { box-shadow: 0 8px 35px rgba(255, 200, 80, 0.8), 0 0 0 4px rgba(255, 235, 180, 0.5) inset; } 100% { box-shadow: 0 8px 25px rgba(200, 140, 40, 0.5), 0 0 0 2px rgba(255, 240, 190, 0.3) inset; } }
+        .float-deco { position: absolute; pointer-events: none; opacity: 0; animation: floatDeco 10s infinite ease-in-out; filter: drop-shadow(0 0 10px rgba(255, 200, 100, 0.4)); z-index: 5; }
+        @keyframes floatDeco { 0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.8); } 20% { opacity: 0.7; } 50% { opacity: 0.9; transform: translateY(-80px) rotate(8deg) scale(1.1); } 80% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-160px) rotate(16deg) scale(0.9); } }
+        .credit { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: rgba(255, 220, 160, 0.35); font-size: 0.75rem; letter-spacing: 3px; z-index: 30; font-weight: 300; }
+        @media (max-width: 480px) { .card { padding: 2rem 1.2rem 2.2rem; border-radius: 32px; } .btn-open { padding: 0.9rem 2rem; font-size: 1.1rem; } .blessing-box.show { padding: 1.2rem 1rem; font-size: 1rem; } .blessing-box p { gap: 6px; } .ornament-top { font-size: 1.4rem; letter-spacing: 8px; } .title { letter-spacing: 2px; } }
+    </style>
+</head>
+<body>
+    <div class="stars" id="starsContainer"></div>
+    <div class="card">
+        <div class="ornament-top">❁ 寿 ❁ 福 ❁</div>
+        <h1 class="title">奶奶生日快乐</h1>
+        <p class="sub-greeting">福如东海 · 寿比南山</p>
+        <button class="btn-open" id="openBtn"><span>🌺</span> 点击启封祝福 <span>🌺</span></button>
+        <div class="blessing-box" id="blessingBox">
+            <p><span class="blessing-icon">🌸</span><span class="blessing-text">新的一年里，愿您<strong>开开心心</strong>，笑口常开，日日是好日。</span></p>
+            <p><span class="blessing-icon">🍑</span><span class="blessing-text">愿您<strong>心想事成</strong>，<strong>万事如意</strong>，所盼皆如愿。</span></p>
+            <p><span class="blessing-icon">⛰️</span><span class="blessing-text"><strong>福如东海</strong>长流水，<strong>寿比南山</strong>不老松。</span></p>
+            <p><span class="blessing-icon">💪</span><span class="blessing-text">愿您<strong>身体健康</strong>，<strong>长寿安康</strong>，岁岁平安。</span></p>
+            <p><span class="blessing-icon">☀️</span><span class="blessing-text">愿您<strong>没有烦心事</strong>，日日舒心，夜夜安眠。</span></p>
+            <div class="signature">—— 爱您的孙辈 敬上 ——</div>
+        </div>
+    </div>
+    <div class="credit">✨ 福寿绵长 · 喜乐安康 ✨</div>
+    <script>
+        (function() {
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 2.8 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                if (Math.random() > 0.6) star.style.background = '#ffdb8a';
+                else if (Math.random() > 0.8) star.style.background = '#ffbf6e';
+                starsContainer.appendChild(star);
+            }
+            const floatEmojis = ['🍑', '🌸', '🌿', '🧧', '🏮', '🎋', '🕊️', '🎂'];
+            const floatContainer = document.createElement('div');
+            Object.assign(floatContainer.style, { position: 'absolute', inset: '0', overflow: 'hidden', pointerEvents: 'none' });
+            document.body.appendChild(floatContainer);
+            for (let i = 0; i < 14; i++) {
+                const span = document.createElement('span');
+                span.classList.add('float-deco');
+                span.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+                span.style.left = Math.random() * 100 + '%';
+                span.style.bottom = Math.random() * 30 + '%';
+                span.style.fontSize = Math.random() * 1.2 + 1.2 + 'rem';
+                span.style.animationDelay = Math.random() * 10 + 's';
+                span.style.animationDuration = Math.random() * 6 + 8 + 's';
+                floatContainer.appendChild(span);
+            }
+            const openBtn = document.getElementById('openBtn');
+            const blessingBox = document.getElementById('blessingBox');
+            let isOpen = false;
+            openBtn.addEventListener('click', () => {
+                if (!isOpen) {
+                    blessingBox.classList.add('show');
+                    openBtn.innerHTML = '<span>🎉</span> 福寿已启 · 吉祥如意 <span>🎉</span>';
+                    isOpen = true;
+                    const rect = openBtn.getBoundingClientRect();
+                    createSoftConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                } else {
+                    openBtn.style.transform = 'scale(0.97)';
+                    setTimeout(() => { openBtn.style.transform = ''; }, 150);
+                }
+            });
+            function createSoftConfetti(cx, cy) {
+                const colors = ['#ffd966', '#f0c070', '#ffe0a3', '#e8b85b', '#ffcf6e', '#f5d9a0'];
+                for (let i = 0; i < 22; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'fixed';
+                    particle.style.left = cx + 'px';
+                    particle.style.top = cy + 'px';
+                    const size = Math.random() * 8 + 3;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    particle.style.opacity = '1';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9999';
+                    particle.style.boxShadow = '0 0 8px rgba(255,200,100,0.8)';
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 130 + 40;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance - 20;
+                    particle.style.transition = `transform ${1 + Math.random() * 0.8}s cubic-bezier(0.2, 0.8, 0.3, 1), opacity ${1 + Math.random() * 0.8}s ease-out`;
+                    particle.style.transform = 'translate(0, 0) rotate(0deg) scale(1)';
+                    document.body.appendChild(particle);
+                    requestAnimationFrame(() => {
+                        particle.style.transform = `translate(${tx}px, ${ty}px) rotate(${Math.random() * 360}deg) scale(0.2)`;
+                        particle.style.opacity = '0';
+                    });
+                    setTimeout(() => { if (particle.parentNode) particle.remove(); }, 2000);
+                }
+            }
+            const card = document.querySelector('.card');
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+                card.style.transform = `perspective(1200px) rotateY(${Math.max(-3, Math.min(3, xAxis))}deg) rotateX(${Math.max(-3, Math.min(3, yAxis))}deg)`;
+            });
+            document.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)'; });
+            if ('ontouchstart' in window) card.style.transform = 'none';
+        })();
+    </script>
+</body>
+</html>
